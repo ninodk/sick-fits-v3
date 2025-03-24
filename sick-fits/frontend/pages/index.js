@@ -1,5 +1,8 @@
-export default function IndexPage(){
-    return <div>
-        <p>Hello!</p>
-    </div>
+export default function IndexPage() {
+  return (
+    <>
+      <p>Hey!</p>
+      <code>var</code>
+    </>
+  );
 }
