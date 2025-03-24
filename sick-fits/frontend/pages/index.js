@@ -1,5 +1,5 @@
 export default function IndexPage(){
     return <div>
-        <p>Hello!</p>
+        <p>Hey!</p>
     </div>
 }
