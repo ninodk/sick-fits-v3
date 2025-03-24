@@ -12,5 +12,12 @@ export default function Page({ children, cool }) {
 
 Page.propTypes = {
   cool: PropTypes.string,
-  children: PropTypes.arrayOf(PropTypes.node),
+  children: PropTypes.any, // 1
 };
+/**
+ * 1
+ * Error: Failed prop type: Invalid prop `children` of type `object` supplied to `Page`, expected an array. Error Component Stack
+ * Solution: use any
+ * Explanation: Children can be anything, from an array of nodes to a single node to a number, ...
+ *
+ */
