@@ -2,6 +2,7 @@ import { config, createSchema } from '@keystone-next/keystone/schema';
 
 // 1. Import environmental variables (.env file)
 import 'dotenv/config';
+import { User } from './schemas/User';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -28,6 +29,7 @@ export default config({
   },
   lists: createSchema({
     // Schema items go in here
+    User, // It should be User: User but our property name and the variable we are setting it to is the same so we can just write it like this
   }),
   // Do you want people to be able to access the UI of keystone JS?
   ui: {
