@@ -7,6 +7,7 @@ import {
 import 'dotenv/config';
 import { createAuth } from '@keystone-next/auth';
 import { User } from './schemas/User';
+import { Product } from './schemas/Product';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -46,6 +47,7 @@ export default withAuth(
     lists: createSchema({
       // Schema items go in here
       User, // It should be User: User but our property name and the variable we are setting it to is the same so we can just write it like this
+      Product,
     }),
     // Do you want people to be able to access the UI of keystone JS?
     ui: {
