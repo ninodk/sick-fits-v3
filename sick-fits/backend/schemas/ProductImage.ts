@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { cloudinaryImage } from '@keystone-next/cloudinary';
-import { text } from '@keystone-next/fields';
+import { relationship, text } from '@keystone-next/fields';
 import { list } from '@keystone-next/keystone/schema';
 
 export const cloudinary = {
@@ -16,5 +16,11 @@ export const ProductImage = list({
       label: 'Source',
     }),
     altText: text(),
+    product: relationship({ ref: 'Product.photo' }), // referencing to Product datatype and the photo field
+  },
+  ui: {
+    listView: {
+      initialColumns: ['image', 'altText', 'product'], // default columns that we show in the UI
+    },
   },
 });

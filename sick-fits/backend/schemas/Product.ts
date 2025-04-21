@@ -1,4 +1,4 @@
-import { integer, select, text } from '@keystone-next/fields';
+import { integer, relationship, select, text } from '@keystone-next/fields';
 import { list } from '@keystone-next/keystone/schema';
 
 export const Product = list({
@@ -9,6 +9,14 @@ export const Product = list({
     description: text({
       ui: {
         displayMode: 'textarea',
+      },
+    }),
+    photo: relationship({
+      ref: 'ProductImage.product',
+      ui: {
+        displayMode: 'cards', // displaying the images into cards
+        cardFields: ['image', 'altText'], // fields that are visible when editing a product
+        inlineCreate: { fields: ['image', 'altText'] }, // allows us to create a Product Image inside the Product Edit panel
       },
     }),
     status: select({
@@ -25,6 +33,5 @@ export const Product = list({
     }),
     // Price will be in cents
     price: integer(),
-    // TODO : Photo (relational)
   },
 });
