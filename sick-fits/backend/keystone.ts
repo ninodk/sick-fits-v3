@@ -1,5 +1,8 @@
 import { config, createSchema } from '@keystone-next/keystone/schema';
-
+import {
+  withItemData,
+  statelessSessions,
+} from '@keystone-next/keystone/session';
 // 1. Import environmental variables (.env file)
 import 'dotenv/config';
 import { createAuth } from '@keystone-next/auth';
@@ -46,9 +49,18 @@ export default withAuth(
     }),
     // Do you want people to be able to access the UI of keystone JS?
     ui: {
-      // TODO: change this for roles
-      isAccessAllowed: () => true,
+      // Show the UI only for people who pass this test
+      isAccessAllowed: ({ session }) => {
+        console.log(session);
+        return !!session?.data;
+      },
     },
-    // TODO: Add session values here
+    /* Setting up an authentication session
+     * When we log in the user gets a cookie and gets a sessions
+     */
+    session: withItemData(statelessSessions(sessionConfig), {
+      // GraphQL query requesting the UserID
+      User: 'id name email', // Passes the id, name and email of the user with every single session. Access to the session gives us access to the user.
+    }),
   })
 );
