@@ -2,6 +2,7 @@ import { config, createSchema } from '@keystone-next/keystone/schema';
 
 // 1. Import environmental variables (.env file)
 import 'dotenv/config';
+import { createAuth } from '@keystone-next/auth';
 import { User } from './schemas/User';
 
 // 2. Define what our database url is
@@ -15,26 +16,39 @@ const sessionConfig = {
   secret: process.env.COOKIE_SECRET, // When generating the auth cookie you need a secret. Should not be available to anybody else!
 };
 
-export default config({
-  server: {
-    cors: {
-      origin: [process.env.FRONTEND_URL],
-      credentials: true, // Means it will pass along the cookie that will be created
-    },
+// 3b. Creating a method withAuth to ensure authorization in Keystone
+const { withAuth } = createAuth({
+  listKey: 'User', // Which datatype/schema is responsible for the user? (It can be Customer, Company, Person, ...)
+  identityField: 'email', // Which field in User is going to identify the person? With what are they going to log in with?
+  secretField: 'password',
+  initFirstItem: {
+    fields: ['name', 'email', 'password'],
+    // TODO: Add in initial roles here
   },
-  db: {
-    adapter: 'mongoose',
-    url: databaseURL,
-    // TODO: Add data seeding here
-  },
-  lists: createSchema({
-    // Schema items go in here
-    User, // It should be User: User but our property name and the variable we are setting it to is the same so we can just write it like this
-  }),
-  // Do you want people to be able to access the UI of keystone JS?
-  ui: {
-    // TODO: change this for roles
-    isAccessAllowed: () => true,
-  },
-  // TODO: Add session values here
 });
+
+export default withAuth(
+  config({
+    server: {
+      cors: {
+        origin: [process.env.FRONTEND_URL],
+        credentials: true, // Means it will pass along the cookie that will be created
+      },
+    },
+    db: {
+      adapter: 'mongoose',
+      url: databaseURL,
+      // TODO: Add data seeding here
+    },
+    lists: createSchema({
+      // Schema items go in here
+      User, // It should be User: User but our property name and the variable we are setting it to is the same so we can just write it like this
+    }),
+    // Do you want people to be able to access the UI of keystone JS?
+    ui: {
+      // TODO: change this for roles
+      isAccessAllowed: () => true,
+    },
+    // TODO: Add session values here
+  })
+);
