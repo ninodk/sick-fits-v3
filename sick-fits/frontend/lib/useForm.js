@@ -13,7 +13,9 @@ export default function useForm(initial = {}) {
       value = parseInt(value);
     }
     if (type === 'file') {
-      value[0] = e.target.files;
+      // destructuring the array of files. We want the first one.
+      // If we would like the second one as well it'll look like this: [value, secondValue]
+      [value] = e.target.files;
     }
     setInputs({
       // copy the existing state (spread)
