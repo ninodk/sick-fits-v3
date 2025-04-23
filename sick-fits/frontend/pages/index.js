@@ -1,8 +1,2 @@
-export default function IndexPage() {
-  return (
-    <>
-      <p>Hey!</p>
-      <code>var</code>
-    </>
-  );
-}
+// We want the home page be the same as the products page
+export { default } from './products';
