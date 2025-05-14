@@ -23,7 +23,7 @@ export default function paginationField() {
      *    2. Return false from here meaning that it'll make a network request (execute Merge function)
      */
     read(existing = [], { args, cache }) {
-      console.log({ existing, args, cache });
+      // console.log({ existing, args, cache });
       const { skip, first } = args;
       // Read the number of items on the page from the cache
       const data = cache.readQuery({ query: PAGINATION_QUERY });
@@ -38,8 +38,8 @@ export default function paginationField() {
        *
        */
       const items = existing.slice(skip, skip + first).filter((x) => x);
-      console.log(items);
-      console.log(existing.length);
+      // console.log(items);
+      // console.log(existing.length);
 
       /*
        * IF - Statement
@@ -82,9 +82,7 @@ export default function paginationField() {
        *  In every other alternative scenario - if there are items return them!
        */
       if (items.length) {
-        console.log(
-          `There are ${items.length} items in the cache! Gonna send them to apollo`
-        );
+        // console.log(`There are ${items.length} items in the cache! Gonna send them to apollo`);
         return items;
       }
 
@@ -101,21 +99,21 @@ export default function paginationField() {
      */
     merge(existing, incoming, { args }) {
       const { skip, first } = args;
-      console.log(`Merging ${incoming.length} items from the network `);
-      console.log(`incoming items: `, incoming);
+      // console.log(`Merging ${incoming.length} items from the network `);
+      // console.log(`incoming items: `, incoming);
       /*
        * Solving Cache Invalidation Method
        *    When an item gets deleted or in any other scenario we need to move down a single item in the cache
        */
       // 1. Take a copy of the existing items IF there are any
       const merged = existing ? existing.slice(0) : [];
-      console.log('existing: ', merged);
+      // console.log('existing: ', merged);
 
       // 2. Empty Slots - filling previous slots as null
       for (let i = skip; i < skip + incoming.length; ++i) {
         merged[i] = incoming[i - skip];
       }
-      console.log(`merged result: `, merged);
+      // console.log(`merged result: `, merged);
       // finally we return the merged items from the cache
       return merged;
     },

@@ -4,7 +4,6 @@ import Products from '../../components/Products';
 
 export default function ProductsPage() {
   const { query } = useRouter();
-  console.log(useRouter());
 
   const page = parseInt(query.page);
   return (
