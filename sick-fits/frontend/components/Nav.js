@@ -13,7 +13,7 @@ export default function Nav() {
         <>
           <Link href="/sell">Sell</Link>
           <Link href="/orders">Orders</Link>
-          <Link href="/account">Products</Link>
+          <Link href="/account">Account</Link>
         </>
       )}
       {!user && <Link href="/signin">Sign In</Link>}
