@@ -34,13 +34,7 @@ export default function RequestReset() {
     console.log({ data, loading, error });
 
     resetForm();
-    // Send the email and password to the GraphQL API
   }
-  //   const error =
-  //     data?.authenticateUserWithPassword.__typename ===
-  //     'UserAuthenticationWithPasswordFailure'
-  //       ? data?.authenticateUserWithPassword
-  //       : undefined;
 
   return (
     <Form method="POST" onSubmit={handleSubmit}>
