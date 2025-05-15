@@ -12,6 +12,7 @@ import { ProductImage } from './schemas/ProductImage';
 import { insertSeedData } from './seed-data';
 import { sendPasswordResetEmail } from './lib/mail';
 import { CartItem } from './schemas/CartItem';
+import { extendGraphqlSchema } from './mutations';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -67,6 +68,7 @@ export default withAuth(
       ProductImage,
       CartItem,
     }),
+    extendGraphqlSchema,
     // Do you want people to be able to access the UI of keystone JS?
     ui: {
       // Show the UI only for people who pass this test
