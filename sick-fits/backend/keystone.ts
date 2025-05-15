@@ -11,6 +11,7 @@ import { Product } from './schemas/Product';
 import { ProductImage } from './schemas/ProductImage';
 import { insertSeedData } from './seed-data';
 import { sendPasswordResetEmail } from './lib/mail';
+import { CartItem } from './schemas/CartItem';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -64,6 +65,7 @@ export default withAuth(
       User, // It should be User: User but our property name and the variable we are setting it to is the same so we can just write it like this
       Product,
       ProductImage,
+      CartItem,
     }),
     // Do you want people to be able to access the UI of keystone JS?
     ui: {
