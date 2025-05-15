@@ -13,7 +13,7 @@ export default function ResetPage({ query }) {
   }
   return (
     <div>
-      <p>RESET YOUR PASSWORD {query.token}</p>
+      {/* <p>RESET YOUR PASSWORD {query.token}</p> */}
       <Reset token={query.token} />
     </div>
   );

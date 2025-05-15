@@ -54,7 +54,7 @@ export default function Reset({ token }) {
       <DisplayError error={error || mutationError} />
       <fieldset>
         {data?.redeemUserPasswordResetToken === null && ( // null means the mutation succeeded
-          <p>Success! </p>
+          <p>Success! You can now sign in!</p>
         )}
         <label htmlFor="email">
           Email{' '}
