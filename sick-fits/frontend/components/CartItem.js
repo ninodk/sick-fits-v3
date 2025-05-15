@@ -18,7 +18,6 @@ const CartItemStyles = styled.li`
 export default function CartItem({ cartItem }) {
   const { product, quantity } = cartItem;
   if (!product) return null;
-  console.log(product);
 
   return (
     <CartItemStyles>
