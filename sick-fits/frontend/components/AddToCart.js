@@ -1,6 +1,7 @@
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
 import { CURRENT_USER_QUERY } from './User';
+import { useCart } from '../lib/cartState';
 
 const ADD_TO_CART_MUTATION = gql`
   mutation ADD_TO_CART_MUTATION($id: ID!) {
@@ -10,6 +11,7 @@ const ADD_TO_CART_MUTATION = gql`
   }
 `;
 export default function AddToCart({ id }) {
+  const { openCart } = useCart();
   const [addToCart, { data, loading, error }] = useMutation(
     ADD_TO_CART_MUTATION,
     {
