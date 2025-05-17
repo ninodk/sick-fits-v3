@@ -3,6 +3,7 @@ import { useCart } from '../lib/cartState';
 import formatMoney from '../lib/formatMoney';
 import CartItem from './CartItem';
 import Checkout from './Checkout';
+import CheckoutForm from './CheckoutForm';
 
 import CartStyles from './styles/CartStyles';
 import CloseButton from './styles/CloseButton';
