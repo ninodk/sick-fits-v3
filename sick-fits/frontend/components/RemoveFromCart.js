@@ -20,6 +20,13 @@ const REMOVE_FROM_CART_MUTATION = gql`
     }
   }
 `;
+function update(cache, payload) {
+  /**
+   * cache.identify (API)
+   *  it makes sure we the ID of the item is found/generated
+   */
+  cache.evict(cache.identify(payload.data.deleteCartItem));
+}
 export default function RemoveFromCart({ id }) {
   const [removeFromCart, { data, loading, error }] = useMutation(
     REMOVE_FROM_CART_MUTATION,
@@ -27,6 +34,13 @@ export default function RemoveFromCart({ id }) {
       variables: {
         id,
       },
+      update,
+      //   optimisticResponse: {
+      //     deleteCartItem: {
+      //       __typename: 'CartItem',
+      //       id,
+      //     },
+      //   },
     }
   );
   return (
