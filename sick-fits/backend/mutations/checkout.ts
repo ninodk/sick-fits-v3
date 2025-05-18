@@ -1,7 +1,8 @@
 /* eslint-disable */
 import { KeystoneContext } from '@keystone-next/types';
-import {  OrderCreateInput } from '../.keystone/schema-types';
+import {  CartItemCreateInput, OrderCreateInput } from '../.keystone/schema-types';
 import { Session } from '../types';
+import stripeConfig from '../lib/stripe';
 
 const graphql = String.raw;
 interface Arguments {
@@ -43,11 +44,31 @@ async function checkout(
         }
     `
   });
-  console.dir(user, {depth: null});
+  console.dir(user, {depth: null}); // depth property makes sure it won't truncate any objects
   
-  // 2. Calculate the total price for their order
-  // 3. Create the payment with the Stripe Library
-  // 4. Convert the cartItems to OrderItems
-  // 5. Create the order and return it
+  // 3. Calculate the total price for their order
+  //    3a. Filter out the cart items that do not have any products
+  const cartItems = user.cart.filter(cartItem => cartItem.product);
+  const amount = cartItems.reduce(
+    function(tally: number, cartItem: CartItemCreateInput){
+        return tally + cartItem.quantity * cartItem.product.price;
+    }, 0
+  );
+  //console.log(amount);
+  
+  // 4. Create the charge (payment) with the Stripe Library
+  const charge = await stripeConfig.paymentIntents.create({
+    amount: amount, // Stripe also works in cents so conversion is not necessary
+    currency: 'USD',
+    confirm: true, // Immediately confirm it - charge the card instantly
+    payment_method: token, 
+  }).catch(err => {
+    console.log(err);
+    throw new Error(err.message);
+    
+  })
+  
+  // 5. Convert the cartItems to OrderItems
+  // 6. Create the order and return it
 }
 export default checkout;

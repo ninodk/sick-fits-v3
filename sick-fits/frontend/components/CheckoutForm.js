@@ -37,7 +37,7 @@ export default function CheckoutForm() {
     });
     console.log(paymentMethod);
 
-    // 4. ELSE handle any errors from stripe
+    // 4. Handle any errors from stripe
     if (error) {
       setError(error);
     }
