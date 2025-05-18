@@ -79,7 +79,7 @@ export default function CheckoutForm() {
 
     // 6. Change the page to view the order
     router.push({
-      pathname: '/orders',
+      pathname: `/order/[id]`,
       query: { id: order.data.checkout.id },
     });
 

@@ -1,7 +1,7 @@
 export default function OrdersPage({ query }) {
   return (
     <div>
-      <p>{query.id}</p>
+      <p>We expect all the orders in here.</p>
     </div>
   );
 }
