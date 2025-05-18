@@ -75,11 +75,15 @@ async function checkout(
       name: cartItem.product.name,
       description: cartItem.product.description,
       price: cartItem.product.price,
-      quantity: cartItem.product.quantity,
+      quantity: cartItem.quantity,
       photo: { connect: { id: cartItem.product.photo.id }},
     }
     return orderItem;
   })
+  console.log(`Order items:`);
+  console.log(orderItems);
+  
+  
   // 6. Create the order and return it
   const order = await context.lists.Order.createOne({
     data: {
