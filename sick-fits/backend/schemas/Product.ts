@@ -17,6 +17,7 @@ export const Product = list({
         displayMode: 'cards', // displaying the images into cards
         cardFields: ['image', 'altText'], // fields that are visible when editing a product
         inlineCreate: { fields: ['image', 'altText'] }, // allows us to create a Product Image inside the Product Edit panel
+        inlineEdit: { fields: ['image', 'altText'] },
       },
     }),
     status: select({
