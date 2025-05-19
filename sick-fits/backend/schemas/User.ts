@@ -37,7 +37,12 @@ export const User = list({
     orders: relationship({ ref: 'Order.user', many: true }),
     role: relationship({
       ref: 'Role.assignedTo',
-      // TODO: Add Access Control
+      // Limit access creating a new role
+      access: {
+        // Only IF you have the checkbox permission you can create or update it
+        create: permissions.canManageUsers,
+        update: permissions.canManageUsers,
+      },
     }),
     products: relationship({
       ref: 'Product.user',
