@@ -1,7 +1,26 @@
 import { integer, relationship, select, text } from '@keystone-next/fields';
 import { list } from '@keystone-next/keystone/schema';
+import { isSignedIn, rules } from '../access';
 
+/**
+ * * RULE BASED FUNCTIONS - Read Access of an Order Item
+ *    Context
+ *      You want to see the order items from your order, IF you own that order
+ *    Problem
+ *      BUT we never associated a user with an OrderItem
+ *    Solution: Two options
+ *      1. Add a user relationship to the orderItem
+ *      2. Use the existing relationship between the order and orderItem
+ *          -> show us the related order's user
+ *
+ */
 export const OrderItem = list({
+  access: {
+    create: isSignedIn,
+    read: rules.canManageOrderItems,
+    update: () => false, // they should never be updated
+    delete: () => false,
+  },
   fields: {
     name: text({ isRequired: true }),
     description: text({
