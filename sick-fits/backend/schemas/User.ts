@@ -42,6 +42,7 @@ export const User = list({
         // Only IF you have the checkbox permission you can create or update it
         create: permissions.canManageUsers,
         update: permissions.canManageUsers,
+        read: permissions.canManageUsers,
       },
     }),
     products: relationship({
