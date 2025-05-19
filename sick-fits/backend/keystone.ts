@@ -15,6 +15,7 @@ import { CartItem } from './schemas/CartItem';
 import { extendGraphqlSchema } from './mutations';
 import { OrderItem } from './schemas/OrderItem';
 import { Order } from './schemas/Order';
+import { Role } from './schemas/Role';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -71,6 +72,7 @@ export default withAuth(
       CartItem,
       OrderItem,
       Order,
+      Role,
     }),
     extendGraphqlSchema,
     // Do you want people to be able to access the UI of keystone JS?
