@@ -29,6 +29,12 @@ export const permissionFields = {
 
 export type Permission = keyof typeof permissionFields;
 
+/**
+ * Exporting our permissions
+ *    Object.keys returns us an array of all the keys (of type permissions)
+ *        In this case: [canManageProducts, canSeeOtherUsers, ...]
+ *  We interpolate this into our User Session information
+ */
 export const permissionsList: Permission[] = Object.keys(
   permissionFields
 ) as Permission[];
