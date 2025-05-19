@@ -15,6 +15,8 @@ import { CartItem } from './schemas/CartItem';
 import { extendGraphqlSchema } from './mutations';
 import { OrderItem } from './schemas/OrderItem';
 import { Order } from './schemas/Order';
+import { Role } from './schemas/Role';
+import { permissionsList } from './schemas/fields';
 
 // 2. Define what our database url is
 //      Import the database url OR fallback to a localhost
@@ -71,6 +73,7 @@ export default withAuth(
       CartItem,
       OrderItem,
       Order,
+      Role,
     }),
     extendGraphqlSchema,
     // Do you want people to be able to access the UI of keystone JS?
@@ -81,12 +84,13 @@ export default withAuth(
         return !!session?.data;
       },
     },
-    /* Setting up an authentication session
-     * When we log in the user gets a cookie and gets a sessions
+    /* Setting up an Authentication Session
+     *    When a User gets logged in we get access to its data we define down below
+     *     For example: id, name, email and role (which we use to manage permissions)
+     *  Every single session this information will be provided
      */
     session: withItemData(statelessSessions(sessionConfig), {
-      // GraphQL query requesting the UserID
-      User: 'id name email', // Passes the id, name and email of the user with every single session. Access to the session gives us access to the user.
+      User: `id name email role { ${permissionsList.join(' ')} }`, // prints out: canManageCart canManageUsers canManageRoles
     }),
   })
 );
