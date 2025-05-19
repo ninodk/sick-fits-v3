@@ -49,4 +49,19 @@ export const permissions = {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 /**
  * RULE BASED FUNCTIONS
+ *      Logical functions that can be used for list (products, orders, cart items, ....) access
+ *      They allow us to return a boolean OR a set of filters which can limit the amount of items they can update
+ *
+ * @constant rules can return a boolean (yes/no) or a filter which limits which products they can CRUD
  */
+export const rules = {
+  canManageProducts({ session }: ListAccessArgs) {
+    // 1. Do they have the permission of canManageProducts?
+    if (permissions.canManageProducts({ session })) {
+      return true;
+    }
+    // 2. IF NOT, do they own this item?
+    //      IF the where filter does not find anything it will return a falsy value
+    return { user: { id: session.itemId } }; // WHERE filter
+  },
+};

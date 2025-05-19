@@ -1,13 +1,13 @@
 import { integer, relationship, select, text } from '@keystone-next/fields';
 import { list } from '@keystone-next/keystone/schema';
-import { isSignedIn } from '../access';
+import { isSignedIn, rules } from '../access';
 
 export const Product = list({
   access: {
     create: isSignedIn,
     read: isSignedIn,
-    update: isSignedIn,
-    delete: isSignedIn,
+    update: rules.canManageProducts,
+    delete: rules.canManageProducts,
   },
   fields: {
     name: text({ isRequired: true }),
@@ -39,5 +39,14 @@ export const Product = list({
     }),
     // Price will be in cents
     price: integer(),
+    // When a product is created, make a relationship to 'User.products'
+    user: relationship({
+      ref: 'User.products',
+      // defaultValue is going to be the currently signed in User
+      //    It returns an object with a connect property on it which connects to the id of the user (authenticatedItem)
+      defaultValue: ({ context }) => ({
+        connect: { id: context.session.itemId },
+      }),
+    }),
   },
 });
