@@ -62,6 +62,13 @@ export const rules = {
     }
     // 2. IF NOT, do they own this item?
     //      IF the where filter does not find anything it will return a falsy value
-    return { user: { id: session.itemId } }; // WHERE filter
+    return { user: { id: session.itemId } }; // This will bind as a where clause
+  },
+  canReadProducts({ session }: ListAccessArgs) {
+    if (permissions.canManageProducts({ session })) {
+      return true; // they can read everything
+    }
+    // ELSE - they should only see available products (based on the status field)
+    return { status: 'AVAILABLE' }; // This will bind as a where clause in the graphQL API
   },
 };
