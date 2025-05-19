@@ -56,35 +56,71 @@ export const permissions = {
  */
 export const rules = {
   canManageProducts({ session }: ListAccessArgs) {
-    // 1. Do they have the permission of canManageProducts?
+    // 1. Is the user signed in?
+    //  IF NOT - we return false to prevent an internal server error.
+    //      We expect following error message: "You do not have access to this resource"
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+
+    // 2. Do they have the permission of canManageProducts?
     if (permissions.canManageProducts({ session })) {
       return true;
     }
-    // 2. IF NOT, do they own this item?
+
+    // 3. IF NOT, do they own this item?
     //      IF the where filter does not find anything it will return a falsy value
     return { user: { id: session.itemId } }; // This will bind as a where clause
   },
   canOrder({ session }: ListAccessArgs) {
-    // 1. Do they have the permission of canManageCart?
+    // 1. Is the user signed in?
+    //  IF NOT - we return false to prevent an internal server error.
+    //      We expect following error message: "You do not have access to this resource"
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+
+    // 2. Do they have the permission of canManageCart?
     if (permissions.canManageCart({ session })) {
       return true;
     }
-    // 2. IF NOT, the user should only be able to update items (Cart Item, Order Item or Order itself) that they own
+
+    // 3. IF NOT, the user should only be able to update items (Cart Item, Order Item or Order itself) that they own
     return { user: { id: session.itemId } };
   },
   canManageOrderItems({ session }: ListAccessArgs) {
-    // 1. Do they have the permission of canManageCart?
+    // 1. Is the user signed in?
+    //  IF NOT - we return false to prevent an internal server error.
+    //      We expect following error message: "You do not have access to this resource"
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+
+    // 2. Do they have the permission of canManageCart?
     if (permissions.canManageCart({ session })) {
       return true;
     }
-    // 2. IF NOT, the user should only be able to update items (Cart Item, Order Item or Order itself) that they own
+
+    // 3. IF NOT, the user should only be able to update items (Cart Item, Order Item or Order itself) that they own
     return { order: { user: { id: session.itemId } } };
   },
   canReadProducts({ session }: ListAccessArgs) {
-    if (permissions.canManageProducts({ session })) {
-      return true; // they can read everything
+    // 1. Is the user signed in?
+    //  IF NOT - we return false to prevent an internal server error.
+    //      We expect following error message: "You do not have access to this resource"
+    // ----
+    // TODO! Unauthorized visitors should be able to view all the products
+    //      BUT - they need to be prevented from clicking on the edit/delete button
+    //      AND - clicking on the 'Add To Cart' button throws an error right now. This should be allowed.
+    if (!isSignedIn({ session })) {
+      return false;
     }
-    // ELSE - they should only see available products (based on the status field)
+
+    // 2. Do they have the permission of canManageProducts?
+    if (permissions.canManageProducts({ session })) {
+      return true; // they can read everything (e.g. Admin Role)
+    }
+    // IF NOT - they should only see available products (based on the status field)
     return { status: 'AVAILABLE' }; // This will bind as a where clause in the graphQL API
   },
 };
