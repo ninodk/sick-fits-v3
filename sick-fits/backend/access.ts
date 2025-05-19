@@ -1,6 +1,11 @@
 import { permissionsList } from './schemas/fields';
 import { ListAccessArgs } from './types';
-
+// -----------------------------------------------------------------------------------------------------------------------------------------
+/**
+ * Note: difference between a permission and a rule
+ *     Permissions: you must have the checkbox under your role in order to fulfill that specific operation
+ *     Rule: either the checkbox or you own the specific items
+ */
 // -----------------------------------------------------------------------------------------------------------------------------------------
 /**
  * ACCESS PERMISSION FUNCTIONS
@@ -122,5 +127,22 @@ export const rules = {
     }
     // IF NOT - they should only see available products (based on the status field)
     return { status: 'AVAILABLE' }; // This will bind as a where clause in the graphQL API
+  },
+  canManageUsers({ session }: ListAccessArgs) {
+    // 1. Is the user signed in?
+    //  IF NOT - we return false to prevent an internal server error.
+    //      We expect following error message: "You do not have access to this resource"
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+
+    // 2. Do they have the permission of canManageUsers?
+    if (permissions.canManageUsers({ session })) {
+      return true;
+    }
+
+    // 3. IF NOT, they may only update themselves!
+    //  Note: we don't have an associated user, it's just an Id (where the id is the current signed in user)
+    return { id: session.itemId };
   },
 };
