@@ -27,6 +27,7 @@ export const permissionFields = {
   }),
 };
 
+// Permission type is being made base on the key (keyof) and type (typeof) of the permission fields
 export type Permission = keyof typeof permissionFields;
 
 /**

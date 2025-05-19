@@ -38,6 +38,7 @@ const generatedPermissions = Object.fromEntries(
 export const permissions = {
   // Spreading our generated permissions (avoids manually typing a check for every permission)
   ...generatedPermissions,
+
   // You can additionally add your own if you want...
   //    for example
   //   isAwesome({ session }: ListAccessArgs) {
