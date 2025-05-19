@@ -1,14 +1,51 @@
+import { permissionsList } from './schemas/fields';
 import { ListAccessArgs } from './types';
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
 /**
- * Access Functions
+ * ACCESS PERMISSION FUNCTIONS
  *  The access control returns a yes or no value depending on the users session
  *
  *  This function always has access to the context
  *  Inside the context we have access to the session of the User
  */
-
 export function isSignedIn({ session }: ListAccessArgs) {
   // IF session is undefined, a double bang (!!) will return false, else it will return true meaning that there is a user logged in
   return !!session;
 }
+
+/**
+ * GENERATED PERMISSION
+ *      Converting an array of permissions (keys) into an object and let a function decide wether or not the user has that permission
+ *      key: permission
+ *      value: true / false
+ *
+ * Object.fromEntries
+ *      Takes an array of arrays, of key-value pairs and returns an object
+ */
+const generatedPermissions = Object.fromEntries(
+  permissionsList.map((permission) => [
+    permission,
+    function ({ session }: ListAccessArgs) {
+      return !!session?.data.role?.[permission];
+    },
+  ])
+);
+
+/**
+ * Permissions check if someone meets a criteria - yes or no
+ */
+export const permissions = {
+  // Spreading our generated permissions (avoids manually typing a check for every permission)
+  ...generatedPermissions,
+  // You can additionally add your own if you want...
+  //    for example
+  //   isAwesome({ session }: ListAccessArgs) {
+  //     return session?.data.name.includes('nino');
+  //   },
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+/**
+ * RULE BASED FUNCTIONS
+ */
