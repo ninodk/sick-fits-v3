@@ -1,8 +1,9 @@
-import { render } from '@testing-library/react'; // important to check if this is the correct import!
+import { render, screen } from '@testing-library/react'; // important to check if this is the correct import!
 import { MockedProvider } from '@apollo/react-testing';
 import Product from '../components/Product';
 import { fakeItem } from '../lib/testUtils';
 
+// Fake Data
 const product = fakeItem();
 
 describe('<Product/>', () => {
@@ -14,8 +15,15 @@ describe('<Product/>', () => {
         <Product product={product} />
       </MockedProvider>
     );
-
+    const priceTag = screen.getByText('$50');
     // Debug method: to see what our component looks like
-    debug();
+    debug(priceTag);
+    expect(priceTag).toBeInTheDocument();
+
+    // Making sure all our Link components are being rendered out appropriately
+    const link = container.querySelector('a');
+    debug(link);
+    expect(link).toHaveAttribute('href', '/product/abc123');
+    expect(link).toHaveTextContent(product.name);
   });
 });
