@@ -35,4 +35,16 @@ describe('<Product/>', () => {
     );
     expect(container).toMatchSnapshot();
   });
+
+  it('renders the image properly', () => {
+    const { container, debug } = render(
+      <MockedProvider>
+        <Product product={product} />
+      </MockedProvider>
+    );
+    // grab the image
+    //  .getBy* will always return 1 item
+    const img = screen.getByAltText(product.name);
+    expect(img).toBeInTheDocument();
+  });
 });
