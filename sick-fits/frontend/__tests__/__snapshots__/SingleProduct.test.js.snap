@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<SingleProduct/> renders with proper data 1`] = `
+<div>
+  <div
+    class="SingleProduct__ProductStyles-sc-1kapz8w-0 iNxJev"
+    data-testid="singleProduct"
+  >
+    <img
+      src="dog.jpg"
+    />
+    <div
+      class="details"
+    >
+      <h2>
+        dogs are best
+      </h2>
+      <h2>
+        5000
+      </h2>
+      <h2>
+        dogs
+      </h2>
+    </div>
+  </div>
+</div>
+`;

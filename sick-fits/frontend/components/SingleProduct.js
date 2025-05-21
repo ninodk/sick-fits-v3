@@ -16,7 +16,7 @@ const ProductStyles = styled.div`
     object-fit: contain;
   }
 `;
-const SINGLE_ITEM_QUERY = gql`
+export const SINGLE_ITEM_QUERY = gql`
   query SINGLE_ITEM_QUERY($id: ID!) {
     item: Product(where: { id: $id }) {
       id
@@ -44,7 +44,7 @@ export default function SingleProduct({ id }) {
   if (error) return <DisplayError error={error} />;
   const { item } = data;
   return (
-    <ProductStyles>
+    <ProductStyles data-testid="singleProduct">
       <Head>
         <title>Sick Fits | {item.name}</title>
       </Head>
