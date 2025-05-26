@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'; // important to check if this is the correct import!
-import { MockedProvider } from '@apollo/react-testing';
+import { MockedProvider } from '@apollo/client/testing';
 import Product from '../components/Product';
 import { fakeItem } from '../lib/testUtils';
 

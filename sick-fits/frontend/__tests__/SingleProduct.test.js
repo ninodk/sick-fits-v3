@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'; // important to check if this is the correct import!
-import { MockedProvider } from '@apollo/react-testing';
+import { MockedProvider } from '@apollo/client/testing';
 import SingleProduct, { SINGLE_ITEM_QUERY } from '../components/SingleProduct';
 import { fakeItem } from '../lib/testUtils';
 
@@ -27,6 +27,7 @@ const mocks = [
     },
   },
 ];
+
 describe('<SingleProduct/>', () => {
   it('renders with proper data', async () => {
     // We need to make some fake data

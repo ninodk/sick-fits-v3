@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import { MockedProvider } from '@apollo/react-testing';
+import { MockedProvider } from '@apollo/client/testing';
 import { fakeUser, fakeCartItem } from '../lib/testUtils';
 import { CartStateProvider } from '../lib/cartState';
 import { CURRENT_USER_QUERY } from '../components/User';
 import Nav from '../components/Nav';
+
 
 // Make some mocks for being logged out, logged in, and logged in with cart items
 const notSignedInMocks = [
