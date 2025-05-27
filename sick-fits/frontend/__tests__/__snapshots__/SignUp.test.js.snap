@@ -3,7 +3,7 @@
 exports[`<SignUp/> renders and matches snapshot 1`] = `
 <div>
   <form
-    class="Form-sc-1xszr8q-0 hVEEdl"
+    class="Form-sc-1xszr8q-0 jnelna"
     method="POST"
   >
     <h2>

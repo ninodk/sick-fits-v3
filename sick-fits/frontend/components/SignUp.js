@@ -51,12 +51,7 @@ export default function SignUp() {
       <h2>Sign Up For An Your Account</h2>
       <DisplayError error={error} />
       <fieldset>
-        {data?.createUser && (
-          <p>
-            Signed up with {data.createUser.email} - Please Go Ahead and Sign
-            In!
-          </p>
-        )}
+        {data?.createUser && <p>Sign Up with Success!</p>}
         <label htmlFor="name">
           Name{' '}
           <input

@@ -1,7 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 // Different import then other test files. Gives error for some reason.
 import { MockedProvider } from '@apollo/client/testing';
-import userEvent from '@testing-library/user-event';
 import SignUp, { SIGNUP_MUTATION } from '../components/SignUp';
 import { CURRENT_USER_QUERY } from '../components/User';
 import { fakeUser } from '../lib/testUtils';
@@ -20,12 +19,12 @@ const mocks = [
       },
     },
     result: {
-      createUser: {
-        data: {
-          __typename: 'User',
-          id: 'abc123',
+      data: {
+        createUser: {
           email: me.email,
+          id: 'abc123',
           name: me.name,
+          __typename: 'User',
         },
       },
     },
@@ -40,14 +39,14 @@ const mocks = [
 describe('<SignUp/>', () => {
   it('renders and matches snapshot', () => {
     const { container, debug } = render(
-      <MockedProvider mocks={mocks}>
+      <MockedProvider>
         <SignUp />
       </MockedProvider>
     );
     debug();
     expect(container).toMatchSnapshot();
   });
-  it.skip('calls the mutation properly', async () => {
+  it('calls the mutation properly', async () => {
     const { container, debug } = render(
       <MockedProvider mocks={mocks}>
         <SignUp />
@@ -58,15 +57,19 @@ describe('<SignUp/>', () => {
     // as much as possible that the end user is seeing these things and typing them in
     // the placeholder (or the label) is what the user sees
 
-    await userEvent.type(screen.getByPlaceholderText(/name/i), me.name);
-    await userEvent.type(screen.getByPlaceholderText(/email/i), me.email);
-    await userEvent.type(screen.getByPlaceholderText(/password/i), password);
+    await fireEvent.change(screen.getByPlaceholderText(/name/i), {
+      target: { value: me.name },
+    });
+    await fireEvent.change(screen.getByPlaceholderText(/email/i), {
+      target: { value: me.email },
+    });
+    await fireEvent.change(screen.getByPlaceholderText(/password/i), {
+      target: { value: password },
+    });
 
     // Click the submit
-    await userEvent.click(screen.getByText('Sign Up!'));
-    await screen.findByText(
-      `Signed up with ${me.email} - Please Go Ahead and Sign In!`
-    );
-    debug();
+    await fireEvent.click(screen.getByText('Sign Up!'));
+    const success = await screen.findByText(/sign up with success/i);
+    screen.debug(success);
   });
 });
