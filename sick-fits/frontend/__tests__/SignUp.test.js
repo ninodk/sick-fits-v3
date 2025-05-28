@@ -29,6 +29,9 @@ const mocks = [
       },
     },
   },
+  /**
+   * Because we do not execute a refetch query in our <SignUp/> we do not have to mock it here
+   */
   // Current user mock
   // {
   //   request: { query: CURRENT_USER_QUERY },
