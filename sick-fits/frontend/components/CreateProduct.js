@@ -7,7 +7,7 @@ import Form from './styles/Form';
 import DisplayError from './ErrorMessage';
 import { ALL_PRODUCTS_QUERY } from './Products';
 
-const CREATE_PRODUCT_MUTATION = gql`
+export const CREATE_PRODUCT_MUTATION = gql`
   mutation CREATE_PRODUCT_MUTATION(
     # which variables are getting passed in? And what types are they
     $name: String!
@@ -35,9 +35,9 @@ const CREATE_PRODUCT_MUTATION = gql`
 export default function CreateProduct() {
   const { inputs, handleChange, clearForm, resetForm } = useForm({
     image: '',
-    name: 'nice shoes',
-    price: 3434,
-    description: 'the best shoes',
+    name: '',
+    price: 0,
+    description: '',
   });
   // our useMutation returns an array of: mutation function, objects: data, loading state, error state
   // mutation function createProduct is an async function so we can await it until its finished
