@@ -1,3 +1,4 @@
+// Package that lets you randomly generate pretty good real data
 import casual from 'casual';
 import { PAGINATION_QUERY } from '../components/Pagination';
 
@@ -20,6 +21,11 @@ const fakeItem = () => ({
   description: 'dogs',
 });
 
+/**
+ *
+ * @param {*} overrides - in case you want to override a property
+ * @returns
+ */
 const fakeUser = (overrides) => ({
   __typename: 'User',
   id: '4234',
