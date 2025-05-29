@@ -1,47 +1,9 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<Nav /> renders and nav component in signedIn and signedOut state 1`] = `
-<div>
-  <ul
-    class="NavStyles-sc-11c0d2g-0 jofUXi"
-  >
-    <a
-      href="/products"
-    >
-      Products
-    </a>
-    <a
-      href="/signin"
-    >
-      Sign In
-    </a>
-  </ul>
-</div>
-`;
-
-exports[`<Nav /> renders the navigation component in a signed out state 1`] = `
-<div>
-  <ul
-    class="NavStyles-sc-11c0d2g-0 jofUXi"
-  >
-    <a
-      href="/products"
-    >
-      Products
-    </a>
-    <a
-      href="/signin"
-    >
-      Sign In
-    </a>
-  </ul>
-</div>
-`;
-
 exports[`<Nav /> renders the navigation component in a signedIn state 1`] = `
 <div>
   <ul
-    class="NavStyles-sc-11c0d2g-0 jofUXi"
+    class="NavStyles-sc-11c0d2g-0 loGQtZ"
   >
     <a
       href="/products"
@@ -73,11 +35,11 @@ exports[`<Nav /> renders the navigation component in a signedIn state 1`] = `
     >
       My Cart
       <span
-        class="CartCount__AnimationStyles-sc-xxvp4g-1 bucrPE"
+        class="CartCount__AnimationStyles-sc-xxvp4g-1 iaeHEj"
       >
         <div>
           <div
-            class="CartCount__Dot-sc-xxvp4g-0 iephzA count"
+            class="CartCount__Dot-sc-xxvp4g-0 gRrnjj count"
           >
             0
           </div>
@@ -91,26 +53,7 @@ exports[`<Nav /> renders the navigation component in a signedIn state 1`] = `
 exports[`<Nav /> renders the navigation component in a signedOut state 1`] = `
 <div>
   <ul
-    class="NavStyles-sc-11c0d2g-0 jofUXi"
-  >
-    <a
-      href="/products"
-    >
-      Products
-    </a>
-    <a
-      href="/signin"
-    >
-      Sign In
-    </a>
-  </ul>
-</div>
-`;
-
-exports[`<Nav /> rrenders the nav in a signed out state 1`] = `
-<div>
-  <ul
-    class="NavStyles-sc-11c0d2g-0 jofUXi"
+    class="NavStyles-sc-11c0d2g-0 loGQtZ"
   >
     <a
       href="/products"

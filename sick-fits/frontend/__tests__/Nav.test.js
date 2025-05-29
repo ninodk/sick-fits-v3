@@ -5,7 +5,6 @@ import { CartStateProvider } from '../lib/cartState';
 import { CURRENT_USER_QUERY } from '../components/User';
 import Nav from '../components/Nav';
 
-
 // Make some mocks for being logged out, logged in, and logged in with cart items
 const notSignedInMocks = [
   {
