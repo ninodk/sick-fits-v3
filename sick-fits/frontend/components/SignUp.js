@@ -5,7 +5,7 @@ import useForm from '../lib/useForm';
 import { CURRENT_USER_QUERY } from './User';
 import DisplayError from './ErrorMessage';
 
-const SIGNUP_MUTATION = gql`
+export const SIGNUP_MUTATION = gql`
   mutation SIGNUP_MUTATION(
     $email: String!
     $name: String!
@@ -51,12 +51,7 @@ export default function SignUp() {
       <h2>Sign Up For An Your Account</h2>
       <DisplayError error={error} />
       <fieldset>
-        {data?.createUser && (
-          <p>
-            Signed up with {data.createUser.email} - Please Go Ahead and Sign
-            In!
-          </p>
-        )}
+        {data?.createUser && <p>Sign Up with Success!</p>}
         <label htmlFor="name">
           Name{' '}
           <input

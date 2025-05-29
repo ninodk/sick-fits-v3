@@ -6,6 +6,7 @@ export default function formatMoney(amount = 0) {
   };
   // check if its a clean dollar amount
   if (amount % 100 === 0) {
+    // IF SO - take of the .00
     options.minimumFractionDigits = 0;
   }
   const formatter = Intl.NumberFormat('en-US', options);

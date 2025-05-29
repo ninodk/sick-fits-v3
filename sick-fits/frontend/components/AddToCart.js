@@ -11,7 +11,6 @@ const ADD_TO_CART_MUTATION = gql`
   }
 `;
 export default function AddToCart({ id }) {
-  const { openCart } = useCart();
   const [addToCart, { data, loading, error }] = useMutation(
     ADD_TO_CART_MUTATION,
     {
