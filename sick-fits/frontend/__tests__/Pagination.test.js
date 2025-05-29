@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MockedProvider } from '@apollo/client/testing';
 import { makePaginationMocksFor } from '../lib/testUtils';
 import Pagination from '../components/Pagination';
-
+// -
 describe('<Pagination/>', () => {
   it('displays a loading message', () => {
     const { container } = render(

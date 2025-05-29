@@ -3,7 +3,7 @@
 exports[`<Pagination/> renders pagination for 18 items with 2 items per page 1`] = `
 <div>
   <div
-    class="PaginationStyles-sc-aduuar-0 iPSNxs"
+    class="PaginationStyles-sc-aduuar-0 kBOZQL"
     data-testid="pagination"
   >
     <a
